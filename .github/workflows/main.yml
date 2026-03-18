@@ -1,0 +1,26 @@
+name: My First CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository code
+      uses: actions/checkout@v4 # Links to an official GitHub Action for checking out code
+
+    - name: Use Node.js
+      uses: actions/setup-node@v4 # Links to an official GitHub Action for setting up Node.js
+      with:
+        node-version: '20.x'
+
+    - name: Install dependencies
+      run: npm install # Runs a shell command
+
+    - name: Run tests
+      run: npm test # Runs a shell command
